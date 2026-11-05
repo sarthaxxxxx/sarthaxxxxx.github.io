@@ -6,613 +6,36 @@
   <meta name="description" content="Sarthak Kumar Maharana is a computer vision researcher building adaptive, robust multimodal AI for dynamic and safety-critical environments.">
   <meta property="og:title" content="Sarthak Kumar Maharana — Adaptive Multimodal AI">
   <meta property="og:description" content="Research in continual adaptation, robust multimodal perception, and physical AI.">
-  <meta property="og:image" content="images/self_v4.jpeg">
+  <meta property="og:image" content="images/self_5.jpg">
   <meta property="og:type" content="website">
   <title>Sarthak Kumar Maharana</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231c1c1d%22/><text x=%2250%22 y=%2268%22 text-anchor=%22middle%22 font-size=%2254%22 font-family=%22Arial%22 font-weight=%22900%22 fill=%22%23d946ef%22>SM</text></svg>">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap">
   <script>
     (function () {
       try {
         var stored = localStorage.getItem('theme');
-        var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        var theme = stored === 'dark' ? 'dark' : 'light';
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'light');
       }
     })();
   </script>
-  <style>
-    :root,
-    html[data-theme="light"] {
-      --bg: #fff;
-      --text: #000;
-      --text-light: #828282;
-      --theme: #b509ac;
-      --hover: #b509ac;
-      --divider: rgba(0, 0, 0, .1);
-      --footer-bg: #1c1c1d;
-      --footer-text: #e8e8e8;
-      --footer-link: #fff;
-      --highlight: #ffffd0;
-      --highlight-alt: rgba(38, 152, 186, .22);
-      --chip-bg: #f3f3f3;
-      --chip-hover: #e8e8e8;
-      --chip-active: #555;
-      --card-bg: #fff;
-      --btn-bg: #fff;
-      --nav-bg: rgba(255, 255, 255, .95);
-      --profile-shadow: 0 2px 5px 0 rgba(0, 0, 0, .16), 0 2px 10px 0 rgba(0, 0, 0, .12);
-      --measure: 930px;
-      color-scheme: light;
-    }
-
-    html[data-theme="dark"] {
-      --bg: #1c1c1d;
-      --text: #e8e8e8;
-      --text-light: #9a9a9a;
-      --theme: #2698ba;
-      --hover: #3db4d8;
-      --divider: #424246;
-      --footer-bg: #e8e8e8;
-      --footer-text: #1c1c1d;
-      --footer-link: #000;
-      --highlight: rgba(38, 152, 186, .28);
-      --highlight-alt: rgba(181, 9, 172, .28);
-      --chip-bg: #2a2a2e;
-      --chip-hover: #35353a;
-      --chip-active: #2698ba;
-      --card-bg: #212529;
-      --btn-bg: #212529;
-      --nav-bg: rgba(28, 28, 29, .95);
-      --profile-shadow: 0 4px 16px rgba(0, 0, 0, .45);
-      color-scheme: dark;
-    }
-
-    * { box-sizing: border-box; }
-
-    html {
-      scroll-behavior: smooth;
-      -webkit-text-size-adjust: 100%;
-    }
-
-    body {
-      margin: 0;
-      padding: 56px 0 70px;
-      font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 1rem;
-      font-weight: 400;
-      line-height: 1.6;
-      color: var(--text);
-      background: var(--bg);
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      transition: background-color .2s ease, color .2s ease;
-    }
-
-    h1, h2, h3, h4 {
-      font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-weight: 500;
-      line-height: 1.3;
-      color: var(--text);
-      scroll-margin-top: 72px;
-    }
-
-    h1 { font-size: 2.4rem; font-weight: 400; margin: 0 0 .35rem; }
-    h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin: 2.25rem 0 1rem;
-      text-transform: lowercase;
-    }
-    h3 { font-size: 1.2rem; margin: 1.75rem 0 .75rem; }
-    h4 { font-size: 1.05rem; margin: 0 0 .25rem; }
-
-    p { margin: 0 0 1rem; }
-
-    a {
-      color: var(--theme);
-      text-decoration: none;
-    }
-
-    a:hover {
-      color: var(--hover);
-      text-decoration: underline;
-    }
-
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-    }
-
-    .skip-link:focus {
-      left: 1rem;
-      top: 1rem;
-      z-index: 1100;
-      background: var(--theme);
-      color: #fff;
-      padding: .5rem .75rem;
-    }
-
-    /* Navbar — al-folio style */
-    .navbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1030;
-      background: var(--nav-bg);
-      border-bottom: 1px solid var(--divider);
-      box-shadow: none;
-      backdrop-filter: blur(8px);
-    }
-
-    .navbar-inner {
-      max-width: var(--measure);
-      margin: 0 auto;
-      padding: .55rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 1rem;
-      min-height: 56px;
-    }
-
-    .nav-toggle {
-      display: none;
-      background: none;
-      border: 0;
-      padding: .35rem;
-      cursor: pointer;
-    }
-
-    .nav-toggle span {
-      display: block;
-      width: 22px;
-      height: 2px;
-      background: var(--text);
-      margin: 4px 0;
-      border-radius: 1px;
-    }
-
-    .navbar-nav {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: .15rem 1.1rem;
-      align-items: center;
-    }
-
-    .navbar-nav a {
-      color: var(--text);
-      font-size: .95rem;
-      text-transform: lowercase;
-      letter-spacing: .01em;
-    }
-
-    .navbar-nav a:hover {
-      color: var(--theme);
-      text-decoration: none;
-    }
-
-    .navbar-nav a.active {
-      color: var(--theme);
-      font-weight: 700;
-    }
-
-    .theme-toggle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: none;
-      border: 0;
-      padding: .25rem;
-      margin: 0;
-      cursor: pointer;
-      color: var(--text);
-      line-height: 1;
-    }
-
-    .theme-toggle:hover {
-      color: var(--theme);
-    }
-
-    .theme-toggle svg {
-      width: 1.15rem;
-      height: 1.15rem;
-      fill: currentColor;
-    }
-
-    html[data-theme="light"] .theme-toggle .icon-sun { display: none; }
-    html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-
-    .container {
-      max-width: var(--measure);
-      margin: 0 auto;
-      padding: 2.5rem 1rem 2rem;
-    }
-
-    .post-header {
-      margin-bottom: 1.25rem;
-    }
-
-    .post-title {
-      font-weight: 500;
-    }
-
-    .desc {
-      color: var(--text-light);
-      margin: 0;
-      font-size: 1.05rem;
-    }
-
-    /* Profile */
-    .profile {
-      float: right;
-      width: 30%;
-      max-width: 240px;
-      margin: 0 0 1rem 1.25rem;
-    }
-
-    .profile img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: .25rem;
-      box-shadow: var(--profile-shadow);
-    }
-
-    .clearfix::after {
-      content: "";
-      display: table;
-      clear: both;
-    }
-
-    .highlight {
-      background: var(--highlight);
-      padding: .1rem .3rem;
-      border-radius: 2px;
-    }
-
-    .highlight-alt {
-      background: var(--highlight-alt);
-      padding: .1rem .3rem;
-      border-radius: 2px;
-    }
-
-    section {
-      clear: both;
-    }
-
-    /* Filters */
-    .filter {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem;
-      margin: .75rem 0 1.25rem;
-    }
-
-    .chip {
-      font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: .82rem;
-      background: var(--chip-bg);
-      color: var(--text);
-      border: 1px solid var(--divider);
-      border-radius: 999px;
-      padding: .2rem .65rem;
-      cursor: pointer;
-    }
-
-    .chip:hover { background: var(--chip-hover); }
-
-    .chip.is-active {
-      background: var(--chip-active);
-      border-color: var(--chip-active);
-      color: #fff;
-    }
-
-    /* Publications */
-    .year-group {
-      margin: 1.5rem 0 2rem;
-    }
-
-    .year-group > h3 {
-      font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: .95rem;
-      font-weight: 700;
-      color: var(--text-light);
-      margin: 0 0 .75rem;
-      padding-bottom: .35rem;
-      border-bottom: 1px solid var(--divider);
-      text-transform: none;
-    }
-
-    .pub {
-      display: grid;
-      grid-template-columns: 110px 1fr;
-      gap: 1rem;
-      padding: 1rem 0;
-      border-bottom: 1px solid var(--divider);
-    }
-
-    .pub:last-child { border-bottom: 0; }
-
-    .pub-badge {
-      display: flex;
-      align-items: flex-start;
-    }
-
-    .badge {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: var(--theme);
-      color: #fff;
-      font-weight: 700;
-      font-size: .78rem;
-      letter-spacing: .03em;
-      padding: .45rem .35rem;
-      border-radius: .25rem;
-    }
-
-    .badge.arxiv { background: #b31b1b; }
-    .badge.tmlr { background: #0b5fff; }
-    .badge.neurips { background: #3d5a80; }
-    .badge.iccv { background: #c45c26; }
-    .badge.aaai { background: #1b7f5a; }
-    .badge.eccv { background: #6b3fa0; }
-    .badge.icassp { background: #2a6f97; }
-
-    .pub-title {
-      font-family: Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 1.05rem;
-      font-weight: 500;
-      margin: 0 0 .35rem;
-      line-height: 1.35;
-      text-transform: none;
-    }
-
-    .pub-authors {
-      font-size: .92rem;
-      margin: 0 0 .25rem;
-      color: var(--text);
-    }
-
-    .me {
-      font-style: italic;
-      font-weight: 500;
-    }
-
-    .pub-venue {
-      font-size: .88rem;
-      margin: 0 0 .55rem;
-      color: var(--text-light);
-      font-style: italic;
-    }
-
-    .pub-venue .hl {
-      font-style: normal;
-      font-weight: 700;
-      color: var(--theme);
-    }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: .4rem;
-    }
-
-    .btn {
-      display: inline-block;
-      font-size: .78rem;
-      font-weight: 500;
-      color: var(--text) !important;
-      background: var(--btn-bg);
-      border: 1px solid var(--text);
-      border-radius: .2rem;
-      padding: .2rem .55rem;
-      box-shadow: none;
-      text-decoration: none !important;
-    }
-
-    .btn:hover {
-      color: var(--theme) !important;
-      background: var(--btn-bg);
-      border-color: var(--theme);
-    }
-
-    body[data-active-tags] .pub:not(.match) { display: none; }
-    body[data-active-tags] .year-group:not(:has(.pub.match)) { display: none; }
-
-    /* Experience / workshops */
-    .role {
-      padding: .85rem 0;
-      border-bottom: 1px solid var(--divider);
-    }
-
-    .role:last-child { border-bottom: 0; }
-
-    .role time {
-      display: block;
-      font-size: .85rem;
-      color: var(--text-light);
-      margin-bottom: .15rem;
-    }
-
-    .role-title {
-      margin: 0 0 .3rem;
-      color: var(--text-light);
-      font-size: .92rem;
-    }
-
-    .role p:last-child {
-      margin: 0;
-      color: var(--text-light);
-      font-size: .95rem;
-    }
-
-    /* News table — Jenna style */
-    .news {
-      max-height: 18rem;
-      overflow-y: auto;
-      margin-bottom: 1rem;
-    }
-
-    .news table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
-    .news th,
-    .news td {
-      vertical-align: top;
-      padding: .45rem .75rem .45rem 0;
-      font-size: 1rem;
-      font-weight: 400;
-      border: 0;
-    }
-
-    .news th {
-      width: 20%;
-      white-space: nowrap;
-      color: var(--text);
-      font-weight: 700;
-      text-align: left;
-    }
-
-    details {
-      margin: .75rem 0 1.25rem;
-    }
-
-    summary {
-      cursor: pointer;
-      color: var(--text-light);
-      list-style: none;
-    }
-
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: " +"; }
-    details[open] summary::after { content: " −"; }
-
-    /* Social icons */
-    .social {
-      text-align: center;
-      margin: 2.5rem 0 1rem;
-      clear: both;
-    }
-
-    .contact-icons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 1.75rem;
-      font-size: 2.5rem;
-    }
-
-    .contact-icons a {
-      color: var(--text);
-      display: inline-flex;
-    }
-
-    .contact-icons a:hover {
-      color: var(--theme);
-      text-decoration: none;
-    }
-
-    .contact-icons svg {
-      width: 2.75rem;
-      height: 2.75rem;
-      fill: currentColor;
-    }
-
-    footer {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--footer-bg);
-      color: var(--footer-text);
-      font-size: .75rem;
-      z-index: 1020;
-    }
-
-    footer .container {
-      padding: .55rem 1rem;
-      text-align: center;
-      color: var(--footer-text);
-    }
-
-    footer a {
-      color: var(--footer-link);
-    }
-
-    @media (max-width: 768px) {
-      .profile {
-        float: none;
-        width: 70%;
-        max-width: 260px;
-        margin: 0 auto 1.25rem;
-      }
-
-      .pub {
-        grid-template-columns: 1fr;
-      }
-
-      .pub-badge { max-width: 120px; }
-
-      .news th { width: 28%; }
-    }
-
-    @media (max-width: 576px) {
-      .nav-toggle { display: block; margin-left: auto; }
-
-      .navbar-nav {
-        display: none;
-        width: 100%;
-        flex-direction: column;
-        align-items: flex-end;
-        padding: .5rem 0;
-        gap: .65rem;
-      }
-
-      .navbar-nav.open { display: flex; }
-
-      .navbar-inner {
-        flex-wrap: wrap;
-      }
-
-      h1 { font-size: 1.9rem; }
-
-      .news th,
-      .news td {
-        display: block;
-        width: 100%;
-        padding: .15rem 0;
-      }
-
-      .news tr {
-        display: block;
-        padding: .65rem 0;
-        border-bottom: 1px solid var(--divider);
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="stylesheet.css">
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <nav class="navbar" aria-label="Primary">
     <div class="navbar-inner">
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="nav-toggle">
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" id="nav-toggle" aria-controls="navbar-nav">
         <span></span><span></span><span></span>
       </button>
       <ul class="navbar-nav" id="navbar-nav">
-        <li><a class="active" href="#about">about</a></li>
+        <li><a href="#about">about</a></li>
         <li><a href="#updates">news</a></li>
         <li><a href="#publications">publications</a></li>
-        <li><a href="#miscellaneous">miscellaneous</a></li>
         <li><a href="#contact">contact</a></li>
         <li><a href="data/Sarthak_CV.pdf">cv</a></li>
         <li>
@@ -626,89 +49,101 @@
   </nav>
 
   <div class="container" id="main" role="main">
-    <header class="post-header">
-      <h1 class="post-title">Sarthak Kumar Maharana</h1>
-      <p class="desc">PhD Candidate @ UT Dallas · sarthak.maharana@utdallas.edu</p>
-    </header>
-
-    <section id="about" aria-labelledby="about-heading">
-      <h2 id="about-heading">About</h2>
+    <section id="about" class="profile-intro" aria-labelledby="profile-name">
+      <header class="post-header">
+        <h1 class="post-title" id="profile-name">Sarthak Kumar Maharana</h1>
+        <p class="desc"><a href="mailto:sarthak.maharana@utdallas.edu">sarthak.maharana@utdallas.edu</a></p>
+      </header>
       <div class="profile">
-        <img src="images/self_v4.jpeg" alt="Portrait of Sarthak Kumar Maharana" width="240" height="240" decoding="async">
+        <img src="images/self_5.jpg" alt="Portrait of Sarthak Kumar Maharana" width="280" height="280" decoding="async">
+        <p class="profile-role">PhD Candidate</p>
+        <p class="profile-university"><a href="https://www.utdallas.edu/">The University of Texas at Dallas</a></p>
+        <div class="profile-links" aria-label="Professional links">
+        <a href="mailto:sarthakmaharana9811@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=1sIJMUgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>
+        <a href="https://github.com/sarthaxxxxx/" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/sarthak9811/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="data/Sarthak_CV.pdf">CV</a>
       </div>
-      <div class="clearfix">
-        <p>I am a CS PhD Candidate at <a href="https://www.utdallas.edu/">The University of Texas at Dallas</a>, advised by <a href="https://yunhuiguo.github.io/">Dr. Yunhui Guo</a>. Prior to this, I earned my MS in Electrical Engineering from the <a href="https://www.usc.edu/">University of Southern California</a>. I completed my BTech in Electrical and Electronics Engineering at the <a href="https://www.iiit-bh.ac.in/">International Institute of Information Technology (IIIT), Bhubaneswar</a>, India.</p>
+      </div>
+      <div class="profile-copy">
+        <p>I am a PhD Candidate in Computer Science at <a href="https://www.utdallas.edu/">The University of Texas at Dallas</a>, advised by <a href="https://yunhuiguo.github.io/">Dr. Yunhui Guo</a>.</p>
+        <aside class="research-focus" aria-labelledby="research-focus-heading">
+          <h3 id="research-focus-heading">Research focus</h3>
+          <p>I am interested in building <strong>adaptive, efficient, and robust AI systems</strong> that keep learning when the world changes.</p>
+          <ul class="research-areas" aria-label="Research areas">
+            <li><a href="#publications" data-research-filter="vision">Computer vision</a></li>
+            <li><a href="#publications" data-research-filter="multimodal">Efficient Multimodal Learning</a></li>
+            <li><a href="#publications" data-research-filter="driving">Physical AI</a></li>
+          </ul>
+          <p class="research-directions">Continual learning and adaptation &middot; Robust and efficient perception &middot; On-device AI</p>
+        </aside>
+        <p>I have spent quality time in research groups at <a href="https://www.nec-labs.com/" target="_blank" rel="noopener">NEC Laboratories America</a> (with <a href="https://wenz116.github.io/" target="_blank" rel="noopener">Yi-Wen Chen</a>, <a href="https://www.francescopittaluga.com/">Francesco Pittalugga</a>, and <a href="https://cseweb.ucsd.edu/~mkchandraker/">Manmohan Chandraker</a>) and <a href="https://www.dolby.com/" target="_blank" rel="noopener">Dolby Laboratories</a> (with <a href="https://akshaymehra24.github.io/">Akshay Mehra</a> and <a href="https://sites.google.com/site/wwwgmsu/">Guan-Ming Su</a>). I helped organize the <a href="https://mclworkshop25.github.io/mcl-iccv2025/ICCV2025/index.html" target="_blank" rel="noopener">1st Workshop on Multimodal Continual Learning at ICCV 2025</a> and co-organized the <a href="https://tta-icml2025.github.io/" target="_blank" rel="noopener">2nd Workshop on Test-Time Adaptation at ICML 2025</a>.</p>
+        <p>Prior to my PhD, I earned my MS in Electrical Engineering from the <a href="https://www.usc.edu/">University of Southern California</a> in 2023 and my BTech in Electrical and Electronics Engineering from the <a href="https://www.iiit-bh.ac.in/">IIIT, Bhubaneswar</a>, India in 2020. During my undergrad, I interned at <a href="https://www.iisc.ac.in/">IISc Bangalore</a> and <a href="https://www.iitkgp.ac.in/">IIT Kharagpur</a> where I worked on amazing problems on speech production. A great start to my research career!</p>
+        <p>I am open to research conversations and collaborations. Feel free to reach out!</p>
 
-        <p>I'm interested in building <strong>adaptive, efficient, and robust AI systems</strong> that keep learning when the world changes. My work spans continual learning, multimodal perception, and real-time motion planning and reasoning for autonomous driving.</p>
 
-        <p>Areas of interest: <span class="highlight">Computer Vision, Multimodal Learning, Physical AI. </span></p>
-        <p>Sub-areas: <span class="highlight">Continual Learning/Adaptation, Robust and Efficient Perception, On-Device AI, Autonomous Driving.</span></p>
-
-        <p><span class="highlight-alt">Open to research conversations &amp; collaborations. Feel free to reach out!</span></p>
-
-        <p>Outside of my PhD, I try to stay active, consume unreasonable amounts of music, and maintain a completely healthy and proportionate obsession with cricket. I spend the rest of my free time contemplating life, the universe, consciousness, and other "lighthearted" topics. Open to random recs that I collect at a significantly faster rate than I can consume them, so naturally, do your deed!</p>
+        <details class="personal-note">
+          <summary>Outside research</summary>
+          <p>Outside of my PhD, I try to stay active, consume unreasonable amounts of music, and maintain a completely healthy and proportionate obsession with cricket. I spend the rest of my free time contemplating life, the universe, consciousness, and other "lighthearted" topics. Open to random recs that I collect at a significantly faster rate than I can consume them, so naturally, do your deed!</p>
+        </details>
       </div>
     </section>
 
-    <section id="updates" aria-labelledby="updates-heading">
-      <h2 id="updates-heading">News</h2>
-      <div class="news">
-        <table>
-          <tbody>
-            <tr><th scope="row">Oct 2026</th><td>Two papers accepted to WACV 2027. Congrats to the leads!</td></tr>
-            <tr><th scope="row">Jul 2026</th><td>Received an ECCV 2026 travel award; will also review for AAAI 2027.</td></tr>
-            <tr><th scope="row">Jun 2026</th><td>Our <a href="https://openreview.net/forum?id=mM3r03Xw1V" target="_blank" rel="noopener">continual test-time adaptation survey</a> was accepted to TMLR.</td></tr>
-            <tr><th scope="row">Jun 2026</th><td><a href="https://arxiv.org/abs/2602.18528" target="_blank" rel="noopener">AVReCAP</a> was accepted to ECCV 2026.</td></tr>
-            <tr><th scope="row">Apr 2026</th><td>I'll be joining NEC Laboratories America to work on real-time reasoning and planning for autonomous driving.</td></tr>
-            <tr><th scope="row">Apr 2026</th><td>Returned to reviewing for <a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS 2026</a>.</td></tr>
-            <tr><th scope="row">Feb 2026</th><td><a href="https://openreview.net/pdf?id=mAHRgieyOV" target="_blank" rel="noopener">Variational Diffusion Unlearning</a> was accepted to TMLR.</td></tr>
-            <tr><th scope="row">Sep 2025</th><td><a href="https://arxiv.org/abs/2506.00358" target="_blank" rel="noopener">AVROBUSTBENCH</a> was accepted to NeurIPS Datasets &amp; Benchmarks.</td></tr>
-            <tr><th scope="row">Aug 2025</th><td>Received a travel grant from the ICCV community!</td></tr>
-            <tr><th scope="row">Jun 2025</th><td><a href="https://arxiv.org/abs/2412.02837" target="_blank" rel="noopener">BATCLIP</a> was accepted to ICCV 2025.</td></tr>
-            <tr><th scope="row">May 2025</th><td>We will organize the <a href="https://mclworkshop25.github.io/mcl-iccv2025/ICCV2025/index.html" target="_blank" rel="noopener">1st Workshop on Multimodal Continual Learning</a> at ICCV 2025.</td></tr>
-          </tbody>
-        </table>
+<section id="updates" aria-labelledby="updates-heading">
+      <div class="news-heading">
+        <h2 id="updates-heading">Recent news</h2>
+        <button type="button" class="news-motion-toggle" id="news-motion-toggle" aria-controls="news-viewport" hidden>Pause news</button>
       </div>
-
-      <details>
-        <summary>Old news <span>2024 — 2026</span></summary>
-        <div class="news">
-          <table>
-            <tbody>
-              <tr><th scope="row">May 2025</th><td>Passed my qualifying examination and became a PhD candidate.</td></tr>
-              <tr><th scope="row">Mar 2025</th><td>We will co-organize the <a href="https://tta-icml2025.github.io/" target="_blank" rel="noopener">2nd Workshop on Test-Time Adaptation</a> at ICML 2025.</td></tr>
-              <tr><th scope="row">Feb 2025</th><td>I'll join <a href="https://www.dolby.com/" target="_blank" rel="noopener">Dolby Laboratories</a> as a PhD Research Intern for Summer 2025.</td></tr>
-              <tr><th scope="row">Dec 2024</th><td><a href="https://arxiv.org/abs/2403.10650v2" target="_blank" rel="noopener">PALM</a> was accepted to AAAI 2025 as an <strong>oral presentation</strong>.</td></tr>
-              <tr><th scope="row">Nov 2024</th><td>Served as a reviewer for <a href="https://cvpr.thecvf.com/" target="_blank" rel="noopener">CVPR 2025</a>.</td></tr>
-              <tr><th scope="row">Oct 2024</th><td>Variational Diffusion Unlearning was accepted to the NeurIPS SafeGenAI Workshop.</td></tr>
-              <tr><th scope="row">Sep 2024</th><td>Our submodular optimization work for active 3D object detection was accepted to NeurIPS 2024.</td></tr>
-              <tr><th scope="row">Aug 2024</th><td>Served as a reviewer for <a href="https://iclr.cc/Conferences/2025" target="_blank" rel="noopener">ICLR 2025</a>.</td></tr>
-              <tr><th scope="row">Jul 2024</th><td>Our work on <a href="https://arxiv.org/abs/2403.10663" target="_blank" rel="noopener">DNN watermarking</a> was accepted to ECCV 2024.</td></tr>
-            </tbody>
-          </table>
+      <p class="news-scroll-hint" id="news-scroll-hint">Scroll to explore all updates.</p>
+      <div class="news-viewport" id="news-viewport" tabindex="0" role="region" aria-label="News updates" aria-describedby="news-scroll-hint">
+        <div class="news-track" id="news-track">
+          <div class="news" id="news-original"><table><tbody>
+<tr><th scope="row">Oct 2026</th><td><span class="news-label news-label--paper">Paper</span> Two papers accepted to WACV 2027. Congrats to the leads!</td></tr>
+<tr><th scope="row">Jul 2026</th><td><span class="news-label news-label--award">Award</span> Received an ECCV 2026 travel award; will also review for AAAI 2027.</td></tr>
+<tr><th scope="row">Jun 2026</th><td><span class="news-label news-label--paper">Paper</span> Our <a href="https://openreview.net/forum?id=mM3r03Xw1V" target="_blank" rel="noopener">continual test-time adaptation survey</a> was accepted to TMLR.</td></tr>
+<tr><th scope="row">Jun 2026</th><td><span class="news-label news-label--paper">Paper</span> <a href="https://arxiv.org/abs/2602.18528" target="_blank" rel="noopener">AVReCAP</a> was accepted to ECCV 2026.</td></tr>
+<tr><th scope="row">Apr 2026</th><td><span class="news-label news-label--internship">Internship</span> I'll be joining NEC Laboratories America to work on real-time reasoning and planning for autonomous driving.</td></tr>
+<tr><th scope="row">Apr 2026</th><td><span class="news-label news-label--service">Service</span> Returned to reviewing for <a href="https://neurips.cc/" target="_blank" rel="noopener">NeurIPS 2026</a>.</td></tr>
+<tr><th scope="row">Feb 2026</th><td><span class="news-label news-label--paper">Paper</span> <a href="https://openreview.net/pdf?id=mAHRgieyOV" target="_blank" rel="noopener">Variational Diffusion Unlearning</a> was accepted to TMLR.</td></tr>
+<tr><th scope="row">Sep 2025</th><td><span class="news-label news-label--paper">Paper</span> <a href="https://arxiv.org/abs/2506.00358" target="_blank" rel="noopener">AVROBUSTBENCH</a> was accepted to NeurIPS Datasets &amp; Benchmarks.</td></tr>
+<tr><th scope="row">Aug 2025</th><td><span class="news-label news-label--award">Award</span> Received a travel grant from the ICCV community!</td></tr>
+<tr><th scope="row">Jun 2025</th><td><span class="news-label news-label--paper">Paper</span> <a href="https://arxiv.org/abs/2412.02837" target="_blank" rel="noopener">BATCLIP</a> was accepted to ICCV 2025.</td></tr>
+<tr><th scope="row">May 2025</th><td><span class="news-label news-label--workshop">Workshop</span> We will organize the <a href="https://mclworkshop25.github.io/mcl-iccv2025/ICCV2025/index.html" target="_blank" rel="noopener">1st Workshop on Multimodal Continual Learning</a> at ICCV 2025.</td></tr>
+<tr><th scope="row">May 2025</th><td><span class="news-label news-label--milestone">Milestone</span> Passed my qualifying examination and became a PhD candidate.</td></tr>
+<tr><th scope="row">Mar 2025</th><td><span class="news-label news-label--workshop">Workshop</span> We will co-organize the <a href="https://tta-icml2025.github.io/" target="_blank" rel="noopener">2nd Workshop on Test-Time Adaptation</a> at ICML 2025.</td></tr>
+<tr><th scope="row">Feb 2025</th><td><span class="news-label news-label--internship">Internship</span> I'll join <a href="https://www.dolby.com/" target="_blank" rel="noopener">Dolby Laboratories</a> as a PhD Research Intern for Summer 2025.</td></tr>
+<tr><th scope="row">Dec 2024</th><td><span class="news-label news-label--paper">Paper</span> <a href="https://arxiv.org/abs/2403.10650v2" target="_blank" rel="noopener">PALM</a> was accepted to AAAI 2025 as an <strong>oral presentation</strong>.</td></tr>
+<tr><th scope="row">Nov 2024</th><td><span class="news-label news-label--service">Service</span> Served as a reviewer for <a href="https://cvpr.thecvf.com/" target="_blank" rel="noopener">CVPR 2025</a>.</td></tr>
+<tr><th scope="row">Oct 2024</th><td><span class="news-label news-label--paper">Paper</span> Variational Diffusion Unlearning was accepted to the NeurIPS SafeGenAI Workshop.</td></tr>
+<tr><th scope="row">Sep 2024</th><td><span class="news-label news-label--paper">Paper</span> Our submodular optimization work for active 3D object detection was accepted to NeurIPS 2024.</td></tr>
+<tr><th scope="row">Aug 2024</th><td><span class="news-label news-label--service">Service</span> Served as a reviewer for <a href="https://iclr.cc/Conferences/2025" target="_blank" rel="noopener">ICLR 2025</a>.</td></tr>
+<tr><th scope="row">Jul 2024</th><td><span class="news-label news-label--paper">Paper</span> Our work on <a href="https://arxiv.org/abs/2403.10663" target="_blank" rel="noopener">DNN watermarking</a> was accepted to ECCV 2024.</td></tr>
+          </tbody></table></div>
         </div>
-      </details>
+      </div>
     </section>
 
     <section id="publications" aria-labelledby="publications-heading">
-      <h2 id="publications-heading">Publications</h2>
+      <h2 id="publications-heading" tabindex="-1">Research</h2>
       <p>My full publication record is available on <a href="https://scholar.google.com/citations?user=1sIJMUgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
 
       <div class="filter" role="group" aria-label="Filter by topic">
         <button type="button" class="chip is-active" data-tag="" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-tag="vision" aria-pressed="false">Computer Vision</button>
         <button type="button" class="chip" data-tag="adaptation" aria-pressed="false">Continual Adaptation</button>
         <button type="button" class="chip" data-tag="multimodal" aria-pressed="false">Multimodal</button>
         <button type="button" class="chip" data-tag="benchmark" aria-pressed="false">Benchmarks</button>
         <button type="button" class="chip" data-tag="driving" aria-pressed="false">Autonomous Driving</button>
         <button type="button" class="chip" data-tag="survey" aria-pressed="false">Surveys</button>
       </div>
-
+      <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
 
       <section class="year-group" data-year="2027">
       <h3>2027</h3>
       <div class="year-list">
-          <article class="pub" data-tags="multimodal adaptation">
-            <div class="pub-badge"><span class="badge arxiv">WACV</span></div>
+          <article class="pub" data-tags="vision multimodal adaptation">
+            <div class="pub-marker"><span class="venue-banner" data-venue="wacv">WACV 2027</span></div>
             <div class="pub-body">
               <h4 class="pub-title">Towards Continual Test-Time Adaptation of Vision-Language Models in Open-Vocabulary Semantic Segmentation</h4>
               <p class="pub-authors">Chandler Timm C Doloriel, Yunbei Zhang, <span class="me">Sarthak Kumar Maharana</span>, Muhammad Salman Siddiqui, Tor Kristian Stevik, Fadi Al Machot, Kristian Hovde Liland, Habib Ullah</p>
@@ -725,8 +160,8 @@
       <section class="year-group" data-year="2026">
         <h3>2026</h3>
         <div class="year-list">
-          <article class="pub" data-tags="multimodal adaptation">
-            <div class="pub-badge"><span class="badge eccv">ECCV</span></div>
+          <article class="pub" data-tags="vision multimodal adaptation">
+            <div class="pub-marker"><span class="venue-banner" data-venue="eccv">ECCV 2026</span></div>
             <div class="pub-body">
               <h4 class="pub-title">Audio-Visual Continual Test-Time Adaptation without Forgetting</h4>
               <p class="pub-authors"><span class="me">Sarthak Kumar Maharana</span>, Akshay Mehra, Bhavya Ramakrishna, Yunhui Guo, Guan-Ming Su</p>
@@ -739,8 +174,8 @@
             </div>
           </article>
 
-          <article class="pub" data-tags="survey adaptation">
-            <div class="pub-badge"><span class="badge tmlr">TMLR</span></div>
+          <article class="pub" data-tags="vision survey adaptation">
+            <div class="pub-marker"><span class="venue-banner" data-venue="tmlr">TMLR 2026</span></div>
             <div class="pub-body">
               <h4 class="pub-title">Continual Test-Time Adaptation in Computer Vision: Methods, Benchmarks, and Future Directions</h4>
               <p class="pub-authors"><span class="me">Sarthak Kumar Maharana*</span>, Shambhavi Mishra*, Yunbei Zhang*, Shuaicheng Niu, Taki Hasan Rafi, Jihun Hamm, Marco Pedersoli, Jose Dolz, Yunhui Guo</p>
@@ -752,8 +187,8 @@
             </div>
           </article>
 
-          <article class="pub" data-tags="">
-            <div class="pub-badge"><span class="badge tmlr">TMLR</span></div>
+          <article class="pub" data-tags="vision">
+            <div class="pub-marker"><span class="venue-banner" data-venue="tmlr">TMLR 2026</span></div>
             <div class="pub-body">
               <h4 class="pub-title">Variational Diffusion Unlearning: A Variational Inference Framework for Unlearning in Diffusion Models under Data Constraints</h4>
               <p class="pub-authors">Subhodip Panda, Varun M S, Shreyans Jain, <span class="me">Sarthak Kumar Maharana</span>, Prathosh AP</p>
@@ -769,8 +204,8 @@
       <section class="year-group" data-year="2025">
         <h3>2025</h3>
         <div class="year-list">
-          <article class="pub" data-tags="multimodal benchmark">
-            <div class="pub-badge"><span class="badge neurips">NeurIPS</span></div>
+          <article class="pub" data-tags="vision multimodal benchmark">
+            <div class="pub-marker"><span class="venue-banner" data-venue="neurips">NeurIPS D&amp;B 2025</span></div>
             <div class="pub-body">
               <h4 class="pub-title">AVROBUSTBENCH: Benchmarking the Robustness of Audio-Visual Recognition Models at Test-Time</h4>
               <p class="pub-authors"><span class="me">Sarthak Kumar Maharana</span>, Saksham Singh Kushwaha, Baoming Zhang, Adrian Rodriguez, Songtao Wei, Yapeng Tian, Yunhui Guo</p>
@@ -783,8 +218,8 @@
             </div>
           </article>
 
-          <article class="pub" data-tags="multimodal">
-            <div class="pub-badge"><span class="badge iccv">ICCV</span></div>
+          <article class="pub" data-tags="vision multimodal">
+            <div class="pub-marker"><span class="venue-banner" data-venue="iccv">ICCV 2025</span></div>
             <div class="pub-body">
               <h4 class="pub-title">BATCLIP: Bimodal Online Test-Time Adaptation for CLIP</h4>
               <p class="pub-authors"><span class="me">Sarthak Kumar Maharana</span>, Baoming Zhang, Leonid Karlinsky, Rogerio Feris, Yunhui Guo</p>
@@ -797,12 +232,12 @@
             </div>
           </article>
 
-          <article class="pub" data-tags="adaptation">
-            <div class="pub-badge"><span class="badge aaai">AAAI</span></div>
+          <article class="pub" data-tags="vision adaptation">
+            <div class="pub-marker"><span class="venue-banner" data-venue="aaai">AAAI 2025 &middot; <strong class="oral-highlight">Oral</strong></span></div>
             <div class="pub-body">
               <h4 class="pub-title">PALM: Pushing Adaptive Learning Rate Mechanisms for Continual Test-Time Adaptation</h4>
               <p class="pub-authors"><span class="me">Sarthak Kumar Maharana</span>, Baoming Zhang, Yunhui Guo</p>
-              <p class="pub-venue">AAAI Conference on Artificial Intelligence (<span class="hl">AAAI</span>), 2025 · Oral</p>
+              <p class="pub-venue">AAAI Conference on Artificial Intelligence (<span class="hl">AAAI</span>), 2025 &middot; <strong class="oral-highlight">Oral</strong></p>
               <div class="links">
                 <a class="btn" href="https://arxiv.org/abs/2403.10650" target="_blank" rel="noopener">Paper</a>
                 <a class="btn" href="https://github.com/sarthaxxxxx/PALM" target="_blank" rel="noopener">Code</a>
@@ -811,8 +246,8 @@
             </div>
           </article>
 
-          <article class="pub" data-tags="driving">
-            <div class="pub-badge"><span class="badge arxiv">arXiv</span></div>
+          <article class="pub" data-tags="vision driving">
+            <div class="pub-marker"><span class="venue-banner" data-venue="arxiv">arXiv 2025</span></div>
             <div class="pub-body">
               <h4 class="pub-title">SELECT: A Submodular Approach for Active LiDAR Semantic Segmentation</h4>
               <p class="pub-authors">Ruiyu Mao, <span class="me">Sarthak Kumar Maharana</span>, Xulong Tang, Yunhui Guo</p>
@@ -828,8 +263,8 @@
       <section class="year-group" data-year="2024">
         <h3>2024</h3>
         <div class="year-list">
-          <article class="pub" data-tags="driving">
-            <div class="pub-badge"><span class="badge neurips">NeurIPS</span></div>
+          <article class="pub" data-tags="vision driving">
+            <div class="pub-marker"><span class="venue-banner" data-venue="neurips">NeurIPS 2024</span></div>
             <div class="pub-body">
               <h4 class="pub-title">STONE: A Submodular Optimization Framework for Active 3D Object Detection</h4>
               <p class="pub-authors">Ruiyu Mao, <span class="me">Sarthak Kumar Maharana</span>, Rishabh K Iyer, Yunhui Guo</p>
@@ -841,8 +276,8 @@
             </div>
           </article>
 
-          <article class="pub" data-tags="">
-            <div class="pub-badge"><span class="badge eccv">ECCV</span></div>
+          <article class="pub" data-tags="vision">
+            <div class="pub-marker"><span class="venue-banner" data-venue="eccv">ECCV 2024</span></div>
             <div class="pub-body">
               <h4 class="pub-title">Not Just Change the Labels, Learn the Features: Watermarking Deep Neural Networks with Multi-View Data</h4>
               <p class="pub-authors">Yuxuan Li, <span class="me">Sarthak Kumar Maharana</span>, Yunhui Guo</p>
@@ -854,18 +289,6 @@
             </div>
           </article>
 
-          <article class="pub" data-tags="">
-            <div class="pub-badge"><span class="badge icassp">ICASSP</span></div>
-            <div class="pub-body">
-              <h4 class="pub-title">Acoustic-to-Articulatory Inversion for Dysarthric Speech: Are Pre-trained Self-Supervised Representations Favorable?</h4>
-              <p class="pub-authors"><span class="me">Sarthak Kumar Maharana</span>, Krishna Kamal Adidam, Shoumik Nandi, Ajitesh Srivastava</p>
-              <p class="pub-venue"><span class="hl">ICASSP</span> SASB Workshop, 2024</p>
-              <div class="links">
-                <a class="btn" href="https://arxiv.org/abs/2309.01108" target="_blank" rel="noopener">Paper</a>
-                <a class="btn" href="https://drive.google.com/file/d/1TpzYqzfHYSTpwdl0qwG2sZdMtFKhQQj0/view?usp=drive_link" target="_blank" rel="noopener">Poster</a>
-              </div>
-            </div>
-          </article>
         </div>
       </section>
 
@@ -873,7 +296,7 @@
         <h3>2021</h3>
         <div class="year-list">
           <article class="pub" data-tags="">
-            <div class="pub-badge"><span class="badge icassp">ICASSP</span></div>
+            <div class="pub-marker"><span class="venue-banner" data-venue="icassp">ICASSP 2021</span></div>
             <div class="pub-body">
               <h4 class="pub-title">Acoustic-to-Articulatory Inversion for Dysarthric Speech by Using Cross-Corpus Acoustic-Articulatory Data</h4>
               <p class="pub-authors"><span class="me">Sarthak Kumar Maharana</span>, Aravind Illa, Renuka Mannem, Yamini Belur, Preetie A. Shetty, Veeramani Preethish Kumar, Seena Vengalil, Kiran Polavarapu, Atchayaram Nalini, Prasanta Ghosh</p>
@@ -887,122 +310,66 @@
           </article>
         </div>
       </section>
+
     </section>
 
-    <section id="miscellaneous" aria-labelledby="miscellaneous-heading">
-      <h2 id="miscellaneous-heading">Miscellaneous</h2>
 
-      <h3 id="experience">Experience</h3>
-      <p>I work across academic and industrial research, connecting fundamental questions.</p>
 
-      <div class="experience-list">
-        <article class="role">
-          <time>Summer 2026</time>
-          <h4>NEC Laboratories America, Inc.</h4>
-          <p class="role-title">Research Scientist Intern</p>
-          <p>Real-time reasoning and closed-loop trajectory planning for autonomous driving in long-tailed scenes.</p>
-        </article>
-        <article class="role">
-          <time>Summer 2025</time>
-          <h4>Dolby Laboratories, Inc.</h4>
-          <p class="role-title">PhD Research Intern</p>
-          <p>Robust audio-visual learning in continual learning settings.</p>
-        </article>
-        <article class="role">
-          <time>2023—Now</time>
-          <h4>The University of Texas at Dallas</h4>
-          <p class="role-title">PhD Candidate · Computer Science</p>
-          <p>Advised by <a href="https://yunhuiguo.github.io/" target="_blank" rel="noopener">Dr. Yunhui Guo</a> in the Data Efficient Intelligent Learning Lab.</p>
-        </article>
-      </div>
-
-      <h3 id="workshops">Workshops</h3>
-      <div class="experience-list">
-        <article class="role">
-          <time>ICCV 2025</time>
-          <h4><a href="https://mclworkshop25.github.io/mcl-iccv2025/ICCV2025/index.html" target="_blank" rel="noopener">1st Workshop on Multimodal Continual Learning</a></h4>
-          <p class="role-title">Organizer</p>
-        </article>
-        <article class="role">
-          <time>ICML 2025</time>
-          <h4><a href="https://tta-icml2025.github.io/" target="_blank" rel="noopener">2nd Workshop on Test-Time Adaptation</a></h4>
-          <p class="role-title">Co-organizer</p>
-        </article>
-      </div>
-
-      <h3 id="contact">Contact</h3>
+<section id="contact" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Let's discuss research (or anything)!</h2>
       <p> I’m always glad to discuss research collaborations and emerging ideas. I have a knack for finding interesting problems or digging into the teeny-tiny details of a paper. Feel free to contact!</p>
       <p><a href="mailto:sarthakmaharana9811@gmail.com">Start a conversation</a></p>
     </section>
 
-    <div class="social">
-      <div class="contact-icons">
-        <a href="mailto:sarthakmaharana9811@gmail.com" title="Email" aria-label="Email">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z"/><path d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z"/></svg>
-        </a>
-        <a href="https://github.com/sarthaxxxxx/" title="GitHub" aria-label="GitHub" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        </a>
-        <a href="https://scholar.google.com/citations?user=1sIJMUgAAAAJ&amp;hl=en" title="Google Scholar" aria-label="Google Scholar" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
-        </a>
-        <a href="https://www.linkedin.com/in/sarthak9811/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 4.126 0 2.063 2.063 0 0 1-2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-        </a>
-        <a href="data/Sarthak_CV.pdf" title="CV" aria-label="CV">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6H6zm7 1.5L18.5 9H13V3.5zM8 13h8v2H8v-2zm0 4h5v2H8v-2z"/></svg>
-        </a>
-      </div>
-    </div>
+    <section id="affiliations" aria-labelledby="affiliations-heading">
+      <h2 id="affiliations-heading">Affiliations</h2>
+      <ul class="affiliation-list">
+        <li class="affiliation-card affiliation-card--current">
+          <div class="affiliation-meta"><span class="affiliation-current">Current</span><span>2023 &ndash; present</span></div>
+          <a class="affiliation-link" href="https://www.utdallas.edu/" target="_blank" rel="noopener"><span class="affiliation-mark"><img class="affiliation-logo affiliation-logo--utd" src="images/utd.png" alt="UT Dallas logo" loading="lazy" decoding="async"></span><span class="affiliation-name">UT Dallas</span></a>
+          <p class="affiliation-role">PhD Candidate</p>
+          <p class="affiliation-field">Computer Science</p>
+        </li>
+        <li class="affiliation-card">
+          <div class="affiliation-meta"><span class="affiliation-type">Research</span><span>Summer 2026</span></div>
+          <a class="affiliation-link" href="https://www.nec-labs.com/" target="_blank" rel="noopener"><span class="affiliation-mark"><img class="affiliation-logo affiliation-logo--nec" src="images/nec-labs-logo.jpg" alt="NEC Laboratories America logo" loading="lazy" decoding="async"></span><span class="affiliation-name">NEC Laboratories America</span></a>
+          <p class="affiliation-role">Research Scientist Intern</p>
+        </li>
+        <li class="affiliation-card">
+          <div class="affiliation-meta"><span class="affiliation-type">Research</span><span>Summer 2025</span></div>
+          <a class="affiliation-link" href="https://www.dolby.com/" target="_blank" rel="noopener"><span class="affiliation-mark"><img class="affiliation-logo affiliation-logo--dolby" src="images/dolby-logo.svg" alt="Dolby Laboratories logo" loading="lazy" decoding="async"></span><span class="affiliation-name">Dolby Laboratories</span></a>
+          <p class="affiliation-role">PhD Research Intern</p>
+        </li>
+        <li class="affiliation-card">
+          <div class="affiliation-meta"><span class="affiliation-type">Education</span><span>2023</span></div>
+          <a class="affiliation-link" href="https://www.usc.edu/" target="_blank" rel="noopener"><span class="affiliation-mark"><img class="affiliation-logo affiliation-logo--usc" src="images/USC-logo.png" alt="USC logo" loading="lazy" decoding="async"></span><span class="affiliation-name">USC</span></a>
+          <p class="affiliation-role">MS</p>
+          <p class="affiliation-field">Electrical Engineering</p>
+        </li>
+        <li class="affiliation-card">
+          <div class="affiliation-meta"><span class="affiliation-type">Education</span><span>2020</span></div>
+          <a class="affiliation-link" href="https://www.iiit-bh.ac.in/" target="_blank" rel="noopener"><span class="affiliation-mark"><img class="affiliation-logo affiliation-logo--iiit" src="images/IIIT.png" alt="IIIT Bhubaneswar logo" loading="lazy" decoding="async"></span><span class="affiliation-name">IIIT Bhubaneswar</span></a>
+          <p class="affiliation-role">BTech</p>
+          <p class="affiliation-field">Electrical &amp; Electronics Engineering</p>
+        </li>
+      </ul>
+    </section>
+
   </div>
 
   <footer role="contentinfo">
     <div class="container">© <span id="year">2026</span> Sarthak Kumar Maharana.</div>
+    <div class="container visitor-counter">
+      <img src="https://api.visitorbadge.io/api/visitors?path=https%3A%2F%2Fsarthaxxxxx.github.io&amp;labelColor=%23555555&amp;countColor=%234169e1&amp;style=flat&amp;label=Visitors%20since%20Nov%202026" alt="Visitor count since November 2026">
+    </div>
+    <div class="container visitor-map">
+      <a href="https://mapmyvisitors.com/web/1by3y" target="_blank" rel="noopener" aria-label="View worldwide visitor statistics on MapMyVisitors">
+        <img src="https://mapmyvisitors.com/map.png?d=5JO4WNL-1FJyq3Djg9E5eW6jP6eHh2nC7Qwu12OZjUg&amp;cl=ffffff" alt="World map showing visitor locations" width="320" decoding="async">
+      </a>
+    </div>
+    <div class="container back-to-top"><a href="#top">Back to top &uarr;</a></div>
   </footer>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    const toggle = document.getElementById('nav-toggle');
-    const nav = document.getElementById('navbar-nav');
-    toggle.addEventListener('click', () => {
-      const open = nav.classList.toggle('open');
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-
-    const root = document.documentElement;
-    const themeToggle = document.getElementById('theme-toggle');
-    function setTheme(theme) {
-      root.setAttribute('data-theme', theme);
-      try { localStorage.setItem('theme', theme); } catch (e) {}
-      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-    }
-    themeToggle.addEventListener('click', () => {
-      setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-    });
-    setTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
-
-    const chips = document.querySelectorAll('.chip');
-    const pubs = document.querySelectorAll('.pub');
-    chips.forEach((chip) => {
-      chip.addEventListener('click', () => {
-        const tag = chip.dataset.tag;
-        chips.forEach((c) => {
-          c.classList.toggle('is-active', c === chip);
-          c.setAttribute('aria-pressed', c === chip ? 'true' : 'false');
-        });
-        if (!tag) {
-          document.body.removeAttribute('data-active-tags');
-          pubs.forEach((pub) => pub.classList.remove('match'));
-          return;
-        }
-        document.body.setAttribute('data-active-tags', tag);
-        pubs.forEach((pub) => {
-          const tags = (pub.dataset.tags || '').split(/\s+/);
-          pub.classList.toggle('match', tags.includes(tag));
-        });
-      });
-    });
-  </script>
+  <script src="script.js" defer></script>
 </body>
 </html>
