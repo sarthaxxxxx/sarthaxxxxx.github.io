@@ -1,12 +1,11 @@
 const root = document.documentElement;
 const themeToggle = document.getElementById('theme-toggle');
-function setTheme(theme, persist = false) {
+function setTheme(theme) {
   root.dataset.theme = theme;
   themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
-  if (persist) { try { localStorage.setItem('theme', theme); } catch (_) {} }
 }
 setTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
-themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark', true));
+themeToggle.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 
 const toggle = document.getElementById('nav-toggle');
 const nav = document.getElementById('navbar-nav');
