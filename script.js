@@ -49,6 +49,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 // Keep previews still by default; motion begins only when a visitor shows intent.
 document.querySelectorAll('.pub-preview video').forEach(video => {
   const pub = video.closest('.pub');
+  const previewToggle = pub.querySelector('.preview-toggle');
   const play = () => {
     if (!reducedMotion.matches) video.play().catch(() => {});
   };
@@ -58,11 +59,26 @@ document.querySelectorAll('.pub-preview video').forEach(video => {
   };
   pub.addEventListener('mouseenter', play);
   pub.addEventListener('mouseleave', pause);
-  pub.addEventListener('focusin', play);
+  if (!previewToggle) pub.addEventListener('focusin', play);
   pub.addEventListener('focusout', event => {
     if (!pub.contains(event.relatedTarget)) pause();
   });
   reducedMotion.addEventListener('change', event => { if (event.matches) pause(); });
+  if (previewToggle) {
+    previewToggle.addEventListener('click', () => {
+      if (video.paused) video.play().catch(() => {});
+      else pause();
+    });
+    const syncToggle = () => {
+      previewToggle.setAttribute('aria-pressed', String(!video.paused));
+      const previewName = previewToggle.dataset.previewName || 'GenAV sample';
+      previewToggle.setAttribute('aria-label', `${video.paused ? 'Play' : 'Pause'} ${previewName} preview`);
+      previewToggle.querySelector('span').textContent = video.paused ? 'Play samples' : 'Pause samples';
+    };
+    video.addEventListener('play', syncToggle);
+    video.addEventListener('pause', syncToggle);
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 });
 
 let newsCopy = null;
