@@ -41,6 +41,7 @@
       <header class="post-header">
         <h1 class="post-title" id="profile-name">Sarthak Kumar Maharana</h1>
         <p class="desc"><a href="mailto:sarthak.maharana@utdallas.edu">sarthak.maharana@utdallas.edu</a></p>
+        <p class="job-market-status"><span class="job-market-dot" aria-hidden="true"></span>Seeking 2027 full-time industry roles as a Research Scientist or Research Engineer.</p>
       </header>
       <div class="profile">
         <img src="images/self_5.jpg" alt="Portrait of Sarthak Kumar Maharana" width="280" height="280" decoding="async">
@@ -61,15 +62,15 @@
           <h3 id="research-focus-heading">Research focus</h3>
           <p>I am interested in building <strong>adaptive, efficient, and robust AI systems</strong> that keep learning when the world changes.</p>
           <ul class="research-areas" aria-label="Research areas">
-            <li><a href="#publications" data-research-filter="vision">Computer vision</a></li>
-            <li><a href="#publications" data-research-filter="multimodal">Efficient Multimodal Learning</a></li>
-            <li><a href="#publications" data-research-filter="driving">Physical AI</a></li>
+            <li><a href="#publications">Computer Vision</a></li>
+            <li><a href="#publications">Efficient Multimodal Learning</a></li>
+            <li><a href="#publications">Physical AI</a></li>
           </ul>
           <p class="research-directions">Continual learning and adaptation &middot; Robust and efficient perception &middot; On-device AI</p>
         </aside>
         <p>I have spent quality time in research groups at <a href="https://www.nec-labs.com/" target="_blank" rel="noopener">NEC Laboratories America</a> (with <a href="https://wenz116.github.io/" target="_blank" rel="noopener">Yi-Wen Chen</a>, <a href="https://www.francescopittaluga.com/">Francesco Pittaluga</a>, and <a href="https://cseweb.ucsd.edu/~mkchandraker/">Manmohan Chandraker</a>) and <a href="https://www.dolby.com/" target="_blank" rel="noopener">Dolby Laboratories</a> (with <a href="https://akshaymehra24.github.io/">Akshay Mehra</a> and <a href="https://sites.google.com/site/wwwgmsu/">Guan-Ming Su</a>). I helped organize the <a href="https://mclworkshop25.github.io/mcl-iccv2025/ICCV2025/index.html" target="_blank" rel="noopener">1st Workshop on Multimodal Continual Learning at ICCV 2025</a> and co-organized the <a href="https://tta-icml2025.github.io/" target="_blank" rel="noopener">2nd Workshop on Test-Time Adaptation at ICML 2025</a>.</p>
         <p>Prior to my PhD, I earned my MS in Electrical Engineering from the <a href="https://www.usc.edu/">University of Southern California</a> in 2023 and my BTech in Electrical and Electronics Engineering from the <a href="https://www.iiit-bh.ac.in/">IIIT, Bhubaneswar</a>, India in 2020. During my undergrad, I interned at <a href="https://www.iisc.ac.in/">IISc Bangalore</a> and <a href="https://www.iitkgp.ac.in/">IIT Kharagpur</a> where I worked on amazing problems on speech production. A great start to my research career!</p>
-        <p>I am open to research conversations and collaborations. Feel free to reach out!</p>
+        <p><b>I am open to research conversations and collaborations. Feel free to reach out!</b></p>
 
 
         <details class="personal-note">
@@ -88,6 +89,7 @@
       <div class="news-viewport" id="news-viewport" tabindex="0" role="region" aria-label="News updates" aria-describedby="news-scroll-hint">
         <div class="news-track" id="news-track">
           <div class="news" id="news-original"><table><tbody>
+<tr><th scope="row">Nov 2026</th><td><span class="news-label news-label--milestone">Milestone</span> Cleared my PhD thesis proposal. Onto the final stage!</td></tr>
 <tr><th scope="row">Oct 2026</th><td><span class="news-label news-label--paper">Paper</span> Two papers accepted to WACV 2027. Congrats to the leads!</td></tr>
 <tr><th scope="row">Jul 2026</th><td><span class="news-label news-label--award">Award</span> Received an ECCV 2026 travel award; will also review for AAAI 2027.</td></tr>
 <tr><th scope="row">Jun 2026</th><td><span class="news-label news-label--paper">Paper</span> Our <a href="https://openreview.net/forum?id=mM3r03Xw1V" target="_blank" rel="noopener">continual test-time adaptation survey</a> was accepted to TMLR.</td></tr>
@@ -114,66 +116,43 @@
     </section>
 
     <section id="publications" aria-labelledby="publications-heading">
-      <h2 id="publications-heading" tabindex="-1">Research</h2>
-      <p>My full publication record is available on <a href="https://scholar.google.com/citations?user=1sIJMUgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>.</p>
+      <h2 id="publications-heading" tabindex="-1">Research highlights</h2>
+      <p>Selected works only. See <a href="https://scholar.google.com/citations?user=1sIJMUgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> for my complete publication record.</p>
 
-      <div class="filter" role="group" aria-label="Filter by topic">
-        <button type="button" class="chip is-active" data-tag="" aria-pressed="true">All</button>
-        <button type="button" class="chip" data-tag="vision" aria-pressed="false">Computer Vision</button>
-        <button type="button" class="chip" data-tag="adaptation" aria-pressed="false">Continual Adaptation</button>
-        <button type="button" class="chip" data-tag="multimodal" aria-pressed="false">Multimodal</button>
-        <button type="button" class="chip" data-tag="benchmark" aria-pressed="false">Benchmarks</button>
-        <button type="button" class="chip" data-tag="driving" aria-pressed="false">Autonomous Driving</button>
-        <button type="button" class="chip" data-tag="survey" aria-pressed="false">Surveys</button>
-      </div>
-      <p class="filter-status" id="filter-status" role="status" aria-live="polite"></p>
-
-      <section class="year-group" data-year="2027">
-      <h3>2027</h3>
-      <div class="year-list">
-          <article class="pub" data-tags="vision multimodal adaptation">
-            <div class="pub-marker"><span class="venue-banner" data-venue="wacv">WACV 2027</span></div>
+      <div class="highlight-list">
+          <article class="pub" data-tags="vision multimodal benchmark">
             <div class="pub-body">
-              <h4 class="pub-title">Towards Continual Test-Time Adaptation of Vision-Language Models in Open-Vocabulary Semantic Segmentation</h4>
-              <p class="pub-authors">Chandler Timm C Doloriel, Yunbei Zhang, <span class="me">Sarthak Kumar Maharana</span>, Muhammad Salman Siddiqui, Tor Kristian Stevik, Fadi Al Machot, Kristian Hovde Liland, Habib Ullah</p>
-               <p class="pub-venue">IEEE/CVF Winter Conference on Applications of Computer Vision (<span class="hl">WACV</span>), 2027</p>
+              <h4 class="pub-title">GenAV-1.5M: Scaling In-the-Wild Audio-Visual Data for Generation</h4>
+              <p class="pub-authors">Saksham Singh Kushwaha, Preet Mukeshkumar Sojitra, Ahnaf Adib, Weiguo Pian, Harsh Singh, Zijun Cui, Jia Li, <span class="me">Sarthak Kumar Maharana</span>, Lujing Xie, Shijian Deng, Kai Wang, Latifur Khan, Wei Xiong, Yapeng Tian</p>
+              <p class="pub-venue"><span class="hl">arXiv</span>, 2026</p>
               <div class="links">
-                <a class="btn" href="https://arxiv.org/abs/2608.29923" target="_blank" rel="noopener">Paper</a>
-                <a class="btn" href="https://github.com/chandlerbing65nm/DAF" target="_blank" rel="noopener">Code</a>
+                <a class="btn" href="https://arxiv.org/abs/2611.36699" target="_blank" rel="noopener">Paper</a>
+                <a class="btn" href="https://sakshamsingh1.github.io/genav_webpage/" target="_blank" rel="noopener">Project</a>
               </div>
             </div>
+            <figure class="pub-preview pub-preview--motion" aria-label="GenAV-1.5M animated project preview">
+              <video src="images/publication-previews/genav.mp4" poster="images/publication-previews/genav.png" muted loop playsinline preload="metadata"></video>
+              <figcaption>Hover to preview</figcaption>
+            </figure>
           </article>
 
-          <article class="pub" data-tags="vision adaptation">
-            <div class="pub-marker"><span class="venue-banner" data-venue="wacv">WACV 2027</span></div>
-            <div class="pub-body">
-              <h4 class="pub-title">Reliable Continual Test-Time Adaptation under Long-Tailed Distributions</h4>
-              <p class="pub-authors">Taki Hasan Rafi, <span class="me">Sarthak Kumar Maharana</span>, Chandler Timm C Doloriel, Wei Li, Junegak Joung, Dong-Kyu Chae</p>
-              <p class="pub-venue">IEEE/CVF Winter Conference on Applications of Computer Vision (<span class="hl">WACV</span>), 2027</p>
-            </div>
-          </article>
-      </div>
-      </section>
-
-      <section class="year-group" data-year="2026">
-        <h3>2026</h3>
-        <div class="year-list">
           <article class="pub" data-tags="vision multimodal adaptation">
-            <div class="pub-marker"><span class="venue-banner" data-venue="eccv">ECCV 2026</span></div>
             <div class="pub-body">
               <h4 class="pub-title">Audio-Visual Continual Test-Time Adaptation without Forgetting</h4>
               <p class="pub-authors"><span class="me">Sarthak Kumar Maharana</span>, Akshay Mehra, Bhavya Ramakrishna, Yunhui Guo, Guan-Ming Su</p>
-              <p class="pub-venue">European Conference on Computer Vision (<span class="hl">ECCV</span>), 2026 & ICML 2026 Workshop on Continual Adaptation at Scale: Towards Sustainable AI</p>
+              <p class="pub-venue">European Conference on Computer Vision (<span class="hl">ECCV</span>), 2026 &amp; ICML 2026 Workshop on Continual Adaptation at Scale: Towards Sustainable AI</p>
               <div class="links">
                 <a class="btn" href="https://arxiv.org/abs/2602.18528" target="_blank" rel="noopener">Paper</a>
                 <a class="btn" href="https://github.com/sarthaxxxxx/AVReCAP" target="_blank" rel="noopener">Code</a>
                 <a class="btn" href="AVReCAP/">Project</a>
               </div>
             </div>
+            <figure class="pub-preview pub-preview--diagram">
+              <img src="images/publication-previews/avrecap.webp" alt="AVReCAP continual audio-visual adaptation framework" loading="lazy" decoding="async">
+            </figure>
           </article>
 
           <article class="pub" data-tags="vision survey adaptation">
-            <div class="pub-marker"><span class="venue-banner" data-venue="tmlr">TMLR 2026</span></div>
             <div class="pub-body">
               <h4 class="pub-title">Continual Test-Time Adaptation in Computer Vision: Methods, Benchmarks, and Future Directions</h4>
               <p class="pub-authors"><span class="me">Sarthak Kumar Maharana*</span>, Shambhavi Mishra*, Yunbei Zhang*, Shuaicheng Niu, Taki Hasan Rafi, Jihun Hamm, Marco Pedersoli, Jose Dolz, Yunhui Guo</p>
@@ -183,41 +162,43 @@
                 <a class="btn" href="https://github.com/sarthaxxxxx/Awesome-Continual-Test-Time-Adaptation" target="_blank" rel="noopener">Awesome CTTA</a>
               </div>
             </div>
+            <figure class="pub-preview pub-preview--diagram">
+              <img src="images/publication-previews/ctta.webp" alt="Comparison of domain generalization, domain adaptation, test-time adaptation, and continual test-time adaptation" loading="lazy" decoding="async">
+            </figure>
           </article>
 
           <article class="pub" data-tags="vision">
-            <div class="pub-marker"><span class="venue-banner" data-venue="tmlr">TMLR 2026</span></div>
             <div class="pub-body">
               <h4 class="pub-title">Variational Diffusion Unlearning: A Variational Inference Framework for Unlearning in Diffusion Models under Data Constraints</h4>
-              <p class="pub-authors">Subhodip Panda, Varun M S, Shreyans Jain, <span class="me">Sarthak Kumar Maharana</span>, Prathosh AP</p>
+              <p class="pub-authors">Subhodip Panda, Varun M S, Shreyans Jain, <span class="me">Sarthak Kumar Maharana</span>, Prathosh A. P.</p>
               <p class="pub-venue">Transactions on Machine Learning Research (<span class="hl">TMLR</span>), 2026</p>
               <div class="links">
-                <a class="btn" href="https://openreview.net/pdf?id=mAHRgieyOV" target="_blank" rel="noopener">Paper</a>
+                <a class="btn" href="https://openreview.net/forum?id=mAHRgieyOV" target="_blank" rel="noopener">Paper</a>
               </div>
             </div>
+            <figure class="pub-preview pub-preview--diagram">
+              <img src="images/publication-previews/vdu.webp" alt="Variational diffusion unlearning framework" loading="lazy" decoding="async">
+            </figure>
           </article>
-        </div>
-      </section>
 
-      <section class="year-group" data-year="2025">
-        <h3>2025</h3>
-        <div class="year-list">
           <article class="pub" data-tags="vision multimodal benchmark">
-            <div class="pub-marker"><span class="venue-banner" data-venue="neurips">NeurIPS D&amp;B 2025</span></div>
             <div class="pub-body">
               <h4 class="pub-title">AVROBUSTBENCH: Benchmarking the Robustness of Audio-Visual Recognition Models at Test-Time</h4>
               <p class="pub-authors"><span class="me">Sarthak Kumar Maharana</span>, Saksham Singh Kushwaha, Baoming Zhang, Adrian Rodriguez, Songtao Wei, Yapeng Tian, Yunhui Guo</p>
-              <p class="pub-venue">Conference on Neural Information Processing Systems (<span class="hl">NeurIPS</span>) Datasets &amp; Benchmarks, 2025 & CVPR 2026 Workshop on Emerging Directions in Data for Multimodal Foundation Models</p>
+              <p class="pub-venue">Conference on Neural Information Processing Systems (<span class="hl">NeurIPS</span>) Datasets &amp; Benchmarks, 2025 &amp; CVPR 2026 Workshop on Emerging Directions in Data for Multimodal Foundation Models</p>
               <div class="links">
                 <a class="btn" href="https://arxiv.org/abs/2506.00358" target="_blank" rel="noopener">Paper</a>
                 <a class="btn" href="https://github.com/sarthaxxxxx/AVROBUSTBENCH" target="_blank" rel="noopener">Code</a>
                 <a class="btn" href="AVROBUSTBENCH/">Project</a>
               </div>
             </div>
+            <figure class="pub-preview pub-preview--motion" aria-label="AVROBUSTBENCH corruption preview">
+              <video src="AVROBUSTBENCH/static/videos/31O2j4aAgYU_gaussian.mp4" poster="images/publication-previews/avrobust.webp" muted loop playsinline preload="metadata"></video>
+              <figcaption>Hover to preview</figcaption>
+            </figure>
           </article>
 
           <article class="pub" data-tags="vision multimodal">
-            <div class="pub-marker"><span class="venue-banner" data-venue="iccv">ICCV 2025</span></div>
             <div class="pub-body">
               <h4 class="pub-title">BATCLIP: Bimodal Online Test-Time Adaptation for CLIP</h4>
               <p class="pub-authors"><span class="me">Sarthak Kumar Maharana</span>, Baoming Zhang, Leonid Karlinsky, Rogerio Feris, Yunhui Guo</p>
@@ -228,10 +209,12 @@
                 <a class="btn" href="BATCLIP/">Project</a>
               </div>
             </div>
+            <figure class="pub-preview pub-preview--diagram">
+              <img src="images/publication-previews/batclip.webp" alt="BATCLIP bimodal test-time adaptation framework" loading="lazy" decoding="async">
+            </figure>
           </article>
 
           <article class="pub" data-tags="vision adaptation">
-            <div class="pub-marker"><span class="venue-banner" data-venue="aaai">AAAI 2025 &middot; <strong class="oral-highlight">Oral</strong></span></div>
             <div class="pub-body">
               <h4 class="pub-title">PALM: Pushing Adaptive Learning Rate Mechanisms for Continual Test-Time Adaptation</h4>
               <p class="pub-authors"><span class="me">Sarthak Kumar Maharana</span>, Baoming Zhang, Yunhui Guo</p>
@@ -242,27 +225,11 @@
                 <a class="btn" href="PALM/">Project</a>
               </div>
             </div>
+            <figure class="pub-preview pub-preview--diagram">
+              <img src="images/publication-previews/palm.webp" alt="PALM adaptive learning-rate framework" loading="lazy" decoding="async">
+            </figure>
           </article>
-
           <article class="pub" data-tags="vision driving">
-            <div class="pub-marker"><span class="venue-banner" data-venue="arxiv">arXiv 2025</span></div>
-            <div class="pub-body">
-              <h4 class="pub-title">SELECT: A Submodular Approach for Active LiDAR Semantic Segmentation</h4>
-              <p class="pub-authors">Ruiyu Mao, <span class="me">Sarthak Kumar Maharana</span>, Xulong Tang, Yunhui Guo</p>
-              <p class="pub-venue"><span class="hl">arXiv</span>, 2025</p>
-              <div class="links">
-                <a class="btn" href="https://arxiv.org/abs/2505.11516" target="_blank" rel="noopener">arXiv</a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="year-group" data-year="2024">
-        <h3>2024</h3>
-        <div class="year-list">
-          <article class="pub" data-tags="vision driving">
-            <div class="pub-marker"><span class="venue-banner" data-venue="neurips">NeurIPS 2024</span></div>
             <div class="pub-body">
               <h4 class="pub-title">STONE: A Submodular Optimization Framework for Active 3D Object Detection</h4>
               <p class="pub-authors">Ruiyu Mao, <span class="me">Sarthak Kumar Maharana</span>, Rishabh K Iyer, Yunhui Guo</p>
@@ -272,29 +239,12 @@
                 <a class="btn" href="https://github.com/RuiyuM/STONE" target="_blank" rel="noopener">Code</a>
               </div>
             </div>
+            <figure class="pub-preview pub-preview--diagram">
+              <img src="images/publication-previews/stone.webp" alt="STONE active 3D object detection framework" loading="lazy" decoding="async">
+            </figure>
           </article>
 
-          <article class="pub" data-tags="vision">
-            <div class="pub-marker"><span class="venue-banner" data-venue="eccv">ECCV 2024</span></div>
-            <div class="pub-body">
-              <h4 class="pub-title">Not Just Change the Labels, Learn the Features: Watermarking Deep Neural Networks with Multi-View Data</h4>
-              <p class="pub-authors">Yuxuan Li, <span class="me">Sarthak Kumar Maharana</span>, Yunhui Guo</p>
-              <p class="pub-venue">European Conference on Computer Vision (<span class="hl">ECCV</span>), 2024</p>
-              <div class="links">
-                <a class="btn" href="https://arxiv.org/abs/2403.10663" target="_blank" rel="noopener">Paper</a>
-                <a class="btn" href="https://github.com/liyuxuan-github/MAT" target="_blank" rel="noopener">Code</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
-      <section class="year-group" data-year="2021">
-        <h3>2021</h3>
-        <div class="year-list">
           <article class="pub" data-tags="">
-            <div class="pub-marker"><span class="venue-banner" data-venue="icassp">ICASSP 2021</span></div>
             <div class="pub-body">
               <h4 class="pub-title">Acoustic-to-Articulatory Inversion for Dysarthric Speech by Using Cross-Corpus Acoustic-Articulatory Data</h4>
               <p class="pub-authors"><span class="me">Sarthak Kumar Maharana</span>, Aravind Illa, Renuka Mannem, Yamini Belur, Preetie A. Shetty, Veeramani Preethish Kumar, Seena Vengalil, Kiran Polavarapu, Atchayaram Nalini, Prasanta Ghosh</p>
@@ -305,9 +255,11 @@
                 <a class="btn" href="https://drive.google.com/file/d/1LaWKlTzav4VUEnJsb3tBe0WkrSE2sIPX/view?usp=sharing" target="_blank" rel="noopener">Slides</a>
               </div>
             </div>
+            <figure class="pub-preview pub-preview--diagram">
+              <img src="images/publication-previews/icassp-2021.webp" alt="Cross-corpus acoustic-to-articulatory inversion model" loading="lazy" decoding="async">
+            </figure>
           </article>
-        </div>
-      </section>
+      </div>
 
     </section>
 

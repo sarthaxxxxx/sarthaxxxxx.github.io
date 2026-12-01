@@ -22,37 +22,7 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && nav.classList.contains('open')) { closeNavigation(); toggle.focus(); }
 });
 
-const chips = document.querySelectorAll('.chip');
 const pubs = document.querySelectorAll('.pub');
-const researchLinks = document.querySelectorAll('[data-research-filter]');
-function filterPublications(tag) {
-  chips.forEach(c => {
-    const active = c.dataset.tag === tag;
-    c.classList.toggle('is-active', active);
-    c.setAttribute('aria-pressed', String(active));
-  });
-  pubs.forEach(pub => { pub.hidden = Boolean(tag) && !(pub.dataset.tags || '').split(/\s+/).includes(tag); });
-  document.querySelectorAll('.year-group').forEach(group => {
-    group.hidden = !Array.from(group.querySelectorAll('.pub')).some(pub => !pub.hidden);
-  });
-  researchLinks.forEach(link => {
-    if (tag && link.dataset.researchFilter === tag) link.setAttribute('aria-current', 'true');
-    else link.removeAttribute('aria-current');
-  });
-  const count = Array.from(pubs).filter(pub => !pub.hidden).length;
-  const selected = Array.from(chips).find(chip => chip.dataset.tag === tag);
-  document.getElementById('filter-status').textContent = tag
-    ? `${count} related publications · ${selected.textContent}`
-    : `Showing all ${count} publications`;
-}
-chips.forEach(chip => chip.addEventListener('click', () => filterPublications(chip.dataset.tag)));
-researchLinks.forEach(link => link.addEventListener('click', event => {
-  event.preventDefault();
-  filterPublications(link.dataset.researchFilter);
-  document.getElementById('publications-heading').focus({ preventScroll: true });
-  document.getElementById('publications').scrollIntoView({ block: 'start' });
-}));
-filterPublications('');
 
 // Use each record's existing paper URL for its research title.
 pubs.forEach(pub => {
@@ -75,6 +45,26 @@ const newsOriginal = document.getElementById('news-original');
 const newsTrack = document.getElementById('news-track');
 const newsToggle = document.getElementById('news-motion-toggle');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+// Keep previews still by default; motion begins only when a visitor shows intent.
+document.querySelectorAll('.pub-preview video').forEach(video => {
+  const pub = video.closest('.pub');
+  const play = () => {
+    if (!reducedMotion.matches) video.play().catch(() => {});
+  };
+  const pause = () => {
+    video.pause();
+    video.currentTime = 0;
+  };
+  pub.addEventListener('mouseenter', play);
+  pub.addEventListener('mouseleave', pause);
+  pub.addEventListener('focusin', play);
+  pub.addEventListener('focusout', event => {
+    if (!pub.contains(event.relatedTarget)) pause();
+  });
+  reducedMotion.addEventListener('change', event => { if (event.matches) pause(); });
+});
+
 let newsCopy = null;
 let newsFrame = null;
 let newsLastTime = 0;
