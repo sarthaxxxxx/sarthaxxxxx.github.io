@@ -33,7 +33,7 @@ pubs.forEach(pub => {
     link.href = paper.href;
     link.target = '_blank';
     link.rel = 'noopener';
-    link.textContent = title.textContent;
+    link.append(...title.childNodes);
     title.replaceChildren(link);
   }
 });

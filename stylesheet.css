@@ -116,6 +116,7 @@ summary { color: var(--link); cursor: pointer; font-size: .9rem; width: fit-cont
 .pub-title { margin: 0 0 .22rem; font-size: 15px; font-weight: 700; line-height: 1.35; }
 .pub-title a { color: var(--text); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .pub-title a:hover, .pub-title a:focus-visible { color: var(--link); }
+.pub-title-logo { display: inline-block; width: 38px; height: 24px; margin-right: .4rem; border-radius: 3px; vertical-align: middle; object-fit: contain; }
 .pub-authors { font-size: 13px; line-height: 1.45; margin: 0 0 .16rem; }
 .me { font-weight: 700; }
 .pub-venue { font-size: 13px; line-height: 1.45; margin: 0 0 .28rem; color: var(--muted); }
