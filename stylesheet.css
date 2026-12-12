@@ -43,9 +43,9 @@ html[data-theme="light"] .icon-sun, html[data-theme="dark"] .icon-moon { display
 html[data-theme="dark"] .job-market-status { border-color: #437659; background: #21382a; color: #a7ddb8; }
 html[data-theme="dark"] .job-market-dot { background: #69c989; box-shadow: 0 0 0 3px rgb(105 201 137 / 15%); }
 .profile-copy { grid-area: copy; min-width: 0; }
-.inline-affiliation-logo { display: inline-block; width: 24px; height: 24px; margin-right: .3rem; padding: 1px; border-radius: 3px; background: #fff; object-fit: contain; vertical-align: -.35em; }
-.inline-affiliation-logo--nec { width: 40px; height: 22px; padding: 0; object-fit: fill; clip-path: inset(31% 32% 49% 32%); transform: scale(2.6); transform-origin: center 41%; }
-.inline-affiliation-logo--dolby { width: 52px; height: 18px; padding: 0; background: transparent; filter: invert(1); vertical-align: -.2em; }
+.inline-affiliation-logo { display: inline-block; width: 20px; height: 20px; margin: 0 .3rem 0 .05rem; padding: 0; border-radius: 2px; background: #fff; object-fit: contain; vertical-align: -.22em; }
+.inline-affiliation-logo--nec { width: 40px; height: 16px; padding: 1px 2px; vertical-align: -.12em; }
+.inline-affiliation-logo--dolby { width: 42px; height: 14px; background: transparent; filter: invert(1); vertical-align: -.1em; }
 html[data-theme="dark"] .inline-affiliation-logo--dolby { filter: none; }
 .research-focus { margin: 0 0 1rem; padding: .35rem 0 .35rem 1rem; border-left: 3px solid var(--link); }
 .research-focus h3 { margin: 0 0 .45rem; color: var(--link); font-size: 14px; font-weight: 700; }
@@ -90,11 +90,11 @@ html[data-theme="dark"] .inline-affiliation-logo--dolby { filter: none; }
 .affiliation-current { padding: .1rem .35rem; background: var(--link); color: var(--bg); font-weight: 700; border-radius: 3px; }
 .affiliation-type { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
 .affiliation-link { display: flex; flex-direction: column; align-items: center; gap: .7rem; font-weight: 700; }
-.affiliation-mark { display: flex; align-items: center; justify-content: center; width: 100%; height: 86px; padding: .5rem; background: #fff; border-radius: 4px; }
-.affiliation-logo { display: block; width: auto; max-width: 100%; height: 68px; object-fit: contain; }
-.affiliation-logo--utd { height: 70px; }
-.affiliation-logo--nec { width: 140px; height: auto; max-height: none; clip-path: inset(31% 32% 49% 32%); transform: scale(2.6); transform-origin: center 41%; }
-.affiliation-logo--dolby { width: 145px; height: auto; max-height: 45px; filter: invert(1); }
+.affiliation-mark { display: flex; align-items: center; justify-content: center; width: 100%; height: 86px; padding: .75rem; overflow: hidden; background: #fff; border-radius: 4px; }
+.affiliation-logo { display: block; width: auto; max-width: 100%; height: 58px; object-fit: contain; }
+.affiliation-logo--utd { height: 58px; }
+.affiliation-logo--nec { width: 108px; height: 34px; }
+.affiliation-logo--dolby { width: 112px; height: 30px; filter: invert(1); }
 .affiliation-name { display: flex; align-items: center; justify-content: center; min-height: 2.8em; color: var(--text); font-size: 14px; line-height: 1.4; }
 .affiliation-link:hover .affiliation-name { color: var(--link); }
 .affiliation-role { margin: .35rem 0 0; font-size: 12px; font-weight: 700; line-height: 1.5; }
